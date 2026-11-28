@@ -1,0 +1,17 @@
+{{ define "main" }}
+<div class="hero">
+  <div class="container">
+    <span class="badge">SecondLife Legal</span>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="hero-desc">{{ . }}</p>{{ end }}
+  </div>
+</div>
+
+<div class="container content-layout single-column">
+  <article class="doc-article">
+    <div class="prose">
+      {{ .Content }}
+    </div>
+  </article>
+</div>
+{{ end }}

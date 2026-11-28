@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Params.brandName }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.tagline }}{{ end }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{{ "" | relURL }}" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>{{ .Site.Params.brandName }}</strong>
+          <small>Cổng Pháp lý &amp; Chính sách</small>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="Điều hướng chính">
+        <a href="{{ "" | relURL }}" class="nav-link{{ if .IsHome }} active{{ end }}">Quy chế &amp; Điều khoản</a>
+        <a href="{{ "privacy/" | relURL }}" class="nav-link{{ if eq .RelPermalink "/privacy/" }} active{{ end }}">Bảo mật dữ liệu</a>
+        <button type="button" class="print-btn" onclick="window.print()">In / Lưu PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>{{ .Site.Params.operator }}</strong>
+        <p>{{ .Site.Params.address }}</p>
+      </div>
+      <div class="footer-contact">
+        <p>Email: <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></p>
+        <p>Hotline: <a href="tel:{{ .Site.Params.hotline }}">{{ .Site.Params.hotline }}</a> ({{ .Site.Params.supportHours }})</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

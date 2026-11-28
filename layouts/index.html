@@ -1,0 +1,58 @@
+{{ define "main" }}
+<div class="hero">
+  <div class="container">
+    <span class="badge">Văn bản Chính thức</span>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="hero-desc">{{ . }}</p>{{ end }}
+  </div>
+</div>
+
+<div class="container content-layout">
+  {{ if .TableOfContents }}
+  <aside class="toc-sidebar" aria-label="Mục lục">
+    <div class="toc-card">
+      <div class="toc-title">Mục lục</div>
+      {{ .TableOfContents }}
+    </div>
+  </aside>
+  {{ end }}
+
+  <article class="doc-article">
+    {{ if .TableOfContents }}
+    <details class="toc-mobile">
+      <summary>Mục lục nội dung</summary>
+      {{ .TableOfContents }}
+    </details>
+    {{ end }}
+
+    <div class="prose">
+      {{ .Content }}
+    </div>
+  </article>
+</div>
+
+<script>
+  (function () {
+    const links = Array.from(document.querySelectorAll('.toc-sidebar a'));
+    if (!links.length) return;
+    const targets = links
+      .map(link => document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1))))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            links.forEach(l => l.classList.remove('active'));
+            const active = links.find(l => decodeURIComponent(l.getAttribute('href').slice(1)) === entry.target.id);
+            if (active) active.classList.add('active');
+          }
+        });
+      },
+      { rootMargin: '-80px 0px -70% 0px', threshold: 0 }
+    );
+
+    targets.forEach(t => observer.observe(t));
+  })();
+</script>
+{{ end }}
